@@ -1,0 +1,1 @@
+4.1 Giá trị in ra cho roundedCost là 19. Giá trị bị cắt bỏ phần sau dấu phẩy(truncated). Trong Java, phép pp kiểu từ double sang int bang (int) sẽ loại bỏ phần giá trị sau dấu phẩy động mà không thực hiện quy tắc làm tròn số.
