@@ -12,11 +12,13 @@ public class MediaTypeName {
                 break;
             case 2:
                 mediaType = "CD";
+                break;
             case 3:
                 mediaType = "Book";
+                break;
             default:
                 mediaType = "Unknown";
-        };
+        }
         System.out.println("You selected: " + mediaType);
     }
 }
