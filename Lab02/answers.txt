@@ -1,0 +1,28 @@
+Q1: When the user chooses "Cancel", the method showConfirmDialog() returns JOptionPane.CANCEL_OPTION (value 2).
+Since the code evaluates the result using:
+(option == JOptionPane.YES_OPTION ? "Yes" : "No")
+the condition returns false (2 != 0). Therefore, the message dialog displays "You've chosen: No" even though the user clicked "Cancel".
+Q2:1. To customize to only two options ("Yes" and "No"):
+Pass JOptionPane.YES_NO_OPTION as the optionType parameter in showConfirmDialog():
+
+int option = JOptionPane.showConfirmDialog(
+    null, 
+    "Do you want to change to the first class ticket?", 
+    "Choose an option", 
+    JOptionPane.YES_NO_OPTION
+);
+
+2. To customize custom button labels (e.g. "I do" and "I don't"):
+Use JOptionPane.showOptionDialog() with a custom String array:
+
+String[] options = {"I do", "I don't"};
+int option = JOptionPane.showOptionDialog(
+    null, 
+    "Do you want to change to the first class ticket?", 
+    "Choose an option", 
+    JOptionPane.YES_NO_OPTION, 
+    JOptionPane.QUESTION_MESSAGE, 
+    null, 
+    options, 
+    options[0]
+);
