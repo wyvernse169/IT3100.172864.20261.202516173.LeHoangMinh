@@ -1,0 +1,18 @@
+5. "Suppose you write one constructor that builds a DVD from its title, and then another that builds a DVD from its category. Does Java allow this? Why?"
+
+Không. Vì cả hai constructor đều có cùng một chữ ký phương thức (đều nhận đúng một tham số có kiểu String), nên trình biên dịch Java sẽ báo lỗi trùng lặp và không thể phân biệt được chúng.
+
+
+
+9. "Compare the varargs version with the array version. Which one do you prefer in this case, and why?"
+
+Ưu tiên sử dụng phiên bản varargs hơn. Varargs tiện lợi và linh hoạt hơn vì nó cho phép truyền trực tiếp nhiều đối tượng rời rạc (phân cách bằng dấu phẩy) hoặc truyền thẳng một mảng có sẵn, giúp người dùng không phải khởi tạo mảng thủ công mỗi lần gọi hàm.
+
+
+
+10. "After the call swap(jungleDVD, cinderellaDVD), why do the titles of these two objects stay the same?
+After the call changeTitle(jungleDVD, cinderellaDVD.getTitle()), why is the title of jungleDVD changed?"
+
+Hàm swap: Java luôn truyền tham trị (pass by value), nghĩa là nó chỉ truyền đi bản sao của các biến tham chiếu. Hàm swap chỉ hoán đổi vị trí của các bản sao cục bộ này nên các tham chiếu gốc ngoài hàm main không bị thay đổi.
+
+Hàm changeTitle: Tuy truyền bản sao tham chiếu, bản sao này vẫn trỏ tới cùng một vùng nhớ đối tượng gốc. Do đó, khi gọi dvd.setTitle(title), dữ liệu của đối tượng gốc bị thay đổi trực tiếp. Dòng code dvd = new ... phía sau chỉ thay đổi biến cục bộ nên không làm mất đi tác dụng của lệnh setTitle trước đó.   

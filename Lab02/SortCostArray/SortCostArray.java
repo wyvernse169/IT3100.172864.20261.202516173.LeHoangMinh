@@ -8,7 +8,7 @@ public class SortCostArray {
         System.out.println("Select mode:");
         System.out.println("1. Use default constant array");
         System.out.println("2. Input array from keyboard");
-        System.out.print("Your choice (1/2): ");
+        System.out.print("(Enter 1 or 2)");
         int choice = scanner.nextInt();
 
         double[] myArray;
