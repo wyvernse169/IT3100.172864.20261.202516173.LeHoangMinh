@@ -1,0 +1,17 @@
+4. The return type of toString() should be String, since it overrides Object.toString() to return the DVD's info as text.
+
+14.
+- The aggregate (whole) classes are Cart and Store (both contain a list of Media), and CompactDisc (contains a list of Track).
+- All of their constructors ensure these parts are initialized properly because each ArrayList is already instantiated when the object is created, avoiding null lists.
+
+15. If we cast the object directly to Media without checking its type, Java will throw a ClassCastException at runtime (or NullPointerException if it is null and we access its fields). That's why we check `o instanceof Media` first and return false if it doesn't match.
+
+16.
+- When iterating through the Media list and calling m.toString(), each item prints in its own format (CD shows tracks, DVD shows director and length, Book shows authors) even though m has type Media.
+- This happens because of runtime polymorphism (dynamic binding): at runtime, Java checks the actual object type and runs the overridden toString() method of that subclass instead of Media's.
+
+17.
+- The Media class should implement Comparable<Media> so all subclasses (Book, Disc, DVD, CD) inherit it and can be sorted together in a cart.
+- In compareTo(Media other), compare title alphabetically first using String.compareTo(); if the titles are the same, compare cost in descending order using Float.compare(other.getCost(), this.getCost()).
+- No, Comparable only defines one natural ordering through a single compareTo() method. To support both ordering rules (title-cost and cost-title) at the same time, we need Comparator.
+- To give DVDs their own ordering rule, override compareTo(Media other) in DigitalVideoDisc: if `other` is also a DigitalVideoDisc, compare by title, then decreasing length, then cost; otherwise, just call super.compareTo(other).
