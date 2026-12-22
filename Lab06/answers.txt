@@ -1,0 +1,31 @@
+Section 1.3: Compare Swing and AWT elements
+
+1. Compare the top-level containers in Swing and AWT:
+- AWT top-level containers are Frame, Dialog, and Applet (java.awt / java.applet).
+- Swing top-level containers are JFrame, JDialog, and JApplet (javax.swing), which extend their AWT counterparts.
+- In AWT, components are added directly onto the top-level container using add().
+- In Swing, lightweight components must be added onto the content pane retrieved via getContentPane().
+
+2. Compare the class names of components in AWT and Swing:
+- AWT components belong to java.awt (heavyweight), while Swing components belong to javax.swing (lightweight).
+- Swing component names generally add the prefix "J" before the corresponding AWT class names:
+  - Frame -> JFrame
+  - Dialog -> JDialog
+  - Applet -> JApplet
+  - Panel -> JPanel
+  - Label -> JLabel
+  - Button -> JButton
+  - TextField -> JTextField
+  - TextArea -> JTextArea
+
+3. Compare the event-handling of Swing and AWT applications:
+- Both AWT and Swing use the same Event Delegation Model (Event Source, Event Object, Event Listener).
+- Both share core event classes and listener interfaces in java.awt.event (e.g., ActionEvent, ActionListener).
+- As a result, listener code such as TFInputListener is identical in AWTAccumulator and SwingAccumulator.
+- Swing also adds extra Swing-specific events in javax.swing.event for more complex components.
+
+4. Compare the resulting appearances of AWT and Swing applications:
+- AWT components are heavyweight and rely on native OS peers, so their look depends on the host operating system.
+- Swing components are lightweight and rendered by Java via Pluggable Look-and-Feel (PLAF).
+- Swing offers a cleaner and more consistent look across platforms with customizable themes.
+- On the same OS, AWTAccumulator and SwingAccumulator still differ in default font, text field borders, focus highlight, and spacing.
