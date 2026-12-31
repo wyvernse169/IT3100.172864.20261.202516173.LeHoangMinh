@@ -1,0 +1,8 @@
+Section 3.4.1: Draw when mouse down
+- We should choose the "On Mouse Pressed" entry and set its event handler to "drawingAreaMouseDragged" (same as "On Mouse Dragged").
+- When the user presses the mouse down, it also triggers a MouseEvent with the exact cursor position, so it can reuse the same method to draw a dot without changing any Java code.
+
+Section 11: What happens when you don't update Aims to catch PlayerException?
+- The code will fail to compile and show a compile-time error ("Unhandled exception type PlayerException").
+- This happens because PlayerException extends Exception, so it is a checked exception.
+- Any method calling play() must either wrap it in a try-catch block or declare "throws PlayerException", otherwise Java won't allow the program to run.
